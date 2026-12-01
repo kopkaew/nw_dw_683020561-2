@@ -1,0 +1,23 @@
+select
+    'current' as source_system,
+    id as order_id,
+    customer_id,
+    employee_id,
+    shipper_id,
+    try_cast(strptime(nullif(trim(cast(order_date as varchar)), ''), '%m/%d/%Y') as date) as order_date,
+    try_cast(strptime(nullif(trim(cast(shipped_date as varchar)), ''), '%m/%d/%Y') as date) as shipped_date,
+    try_cast(strptime(nullif(trim(cast(paid_date as varchar)), ''), '%m/%d/%Y') as date) as paid_date,
+    ship_name,
+    ship_address,
+    ship_city,
+    ship_state_province,
+    ship_zip_postal_code,
+    ship_country_region,
+    shipping_fee,
+    taxes,
+    payment_type,
+    notes,
+    tax_rate,
+    tax_status_id,
+    status_id as order_status_id
+from {{ source('raw', 'orders') }}
