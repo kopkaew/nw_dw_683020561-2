@@ -7,7 +7,7 @@ select
     unit_price,
     cast(discount as double) as discount,
     status_id,
-    try_cast(nullif(trim(cast(date_allocated as varchar)), '') as date) as date_allocated,
+    cast(strptime(nullif(trim(cast(date_allocated as varchar)), ''), '%m/%d/%Y %H:%M:%S') as date) as date_allocated,
     purchase_order_id,
     inventory_id
 from {{ source('raw', 'order_details') }}

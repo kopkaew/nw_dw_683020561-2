@@ -7,17 +7,6 @@ select
     try_cast(order_date as date) as order_date,
     try_cast(shipped_date as date) as shipped_date,
     try_cast(paid_date as date) as paid_date,
-    ship_name,
-    ship_address,
-    ship_city,
-    ship_state_province,
-    ship_zip_postal_code,
-    ship_country_region,
     shipping_fee,
-    taxes,
-    payment_type,
-    notes,
-    tax_rate,
-    tax_status_id,
     status_id as order_status_id
 from {{ source('raw', 'legacy_orders') }}
