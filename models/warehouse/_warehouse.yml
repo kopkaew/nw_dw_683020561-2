@@ -15,18 +15,16 @@ models:
     - name: employee_id
       data_tests: [unique, not_null]
 
-  - name: dim_products
+  - name: dim_product
     columns: 
-    - name: products_key
+    - name: product_key
       data_tests: [unique, not_null]
-    - name: products_id
+    - name: product_id
       data_tests: [unique, not_null]
     
   - name: dim_date
     columns: 
     - name: date_key
-      data_tests: [unique, not_null]
-    - name: date_id
       data_tests: [unique, not_null]
 
   - name: dim_shipper
