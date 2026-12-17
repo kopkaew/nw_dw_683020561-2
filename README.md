@@ -21,6 +21,7 @@ $env:PYTHONUTF8 = "1"
 
 ```powershell
 .\scripts\run_dbt.bat
+.\scripts\run_dbt.bat test
 .\.venv\Scripts\python.exe scripts/check_warehouse.py
 ```
 
